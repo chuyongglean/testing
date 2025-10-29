@@ -1,0 +1,460 @@
+/* --- GLOBAL STYLES & VARIABLES --- */
+:root {
+    --primary-font: 'Lato', sans-serif;
+    --secondary-font: 'Merriweather', serif;
+    --text-color: #333333;
+    --background-color: #f9f9f9;
+    --container-background: #ffffff;
+    --accent-color: #d9534f; /* Alarming Red */
+    --meta-color: #777777;
+    --border-color: #eeeeee;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--secondary-font);
+    line-height: 1.7;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* --- HEADER & NAVIGATION --- */
+.site-header {
+    background-color: var(--container-background);
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--primary-font);
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.main-nav a {
+    font-family: var(--primary-font);
+    text-decoration: none;
+    color: var(--text-color);
+    margin-left: 15px;
+    font-weight: 700;
+}
+
+/* --- MAIN CONTENT & ARTICLE STYLING --- */
+.content-wrapper {
+    max-width: 800px;
+    margin: 30px auto;
+    background-color: var(--container-background);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+}
+
+.article-header {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.category-tag {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-family: var(--primary-font);
+    font-size: 0.8em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: var(--primary-font);
+    font-size: 2.2em;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-family: var(--primary-font);
+    font-size: 1.5em;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--meta-color);
+    margin-bottom: 20px;
+}
+
+.author-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.author-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.author-details {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.author-details span {
+    font-family: var(--primary-font);
+    font-weight: 700;
+}
+
+.meta-info {
+    font-size: 0.9em;
+    color: var(--meta-color);
+    font-weight: 400 !important;
+}
+
+.featured-image {
+    margin-bottom: 25px;
+}
+
+.featured-image figcaption {
+    font-size: 0.9em;
+    color: var(--meta-color);
+    text-align: center;
+    margin-top: 8px;
+}
+
+.article-body p {
+    margin-bottom: 1.5em;
+    font-size: 1.1em;
+}
+
+.intro-paragraph {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #555;
+}
+
+.content-image {
+    margin: 20px 0;
+}
+
+.key-takeaways {
+    background-color: #f0f8ff;
+    border-left: 5px solid #4682b4;
+    padding: 20px;
+    margin: 30px 0;
+    border-radius: 5px;
+}
+
+.key-takeaways h3 {
+    font-family: var(--primary-font);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.key-takeaways ul {
+    list-style-position: inside;
+    padding-left: 10px;
+}
+
+.key-takeaways li {
+    margin-bottom: 10px;
+}
+
+/* New styles for food teasers */
+.food-teaser-section {
+    background-color: #fff0f0; /* Light red/pink to signify danger/urgency */
+    border: 1px dashed var(--accent-color);
+    padding: 20px;
+    margin: 30px 0;
+    border-radius: 8px;
+    text-align: center;
+    opacity: 0; /* Will be faded in by JS */
+    transform: translateY(30px); /* Will be faded in by JS */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.food-teaser-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.food-teaser-section h3 {
+    font-family: var(--primary-font);
+    color: var(--accent-color);
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.food-teaser-section .anxiety-text {
+    font-style: italic;
+    color: #555;
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Enhancements for the main CTA */
+.main-cta-section {
+    background-color: #ffebeb; /* Even lighter red/pink */
+    border: 3px solid var(--accent-color); /* Thicker border */
+    box-shadow: 0 0 25px rgba(217, 83, 79, 0.4); /* More prominent shadow */
+    padding: 30px;
+    text-align: center;
+    margin: 40px 0;
+    border-radius: 8px;
+}
+
+.main-cta-section h3 {
+    font-family: var(--primary-font);
+    font-size: 2.2em; /* Larger heading */
+    margin-bottom: 10px;
+    color: #cc0000; /* Darker red */
+}
+
+.main-cta-section p {
+    font-size: 1.2em;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 22px 45px; /* Slightly larger button */
+    text-decoration: none;
+    font-family: var(--primary-font);
+    font-size: 1.6em; /* Larger text */
+    font-weight: 700;
+    border-radius: 8px;
+    margin-top: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: cta-attention 1.5s ease-in-out infinite; /* Make it loop */
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.button-icon {
+    margin-right: 12px; /* Slightly more space */
+    font-size: 1.2em; /* Make the icon larger */
+}
+
+.scroll-hint {
+    font-family: var(--primary-font);
+    font-size: 0.9em;
+    color: var(--meta-color);
+    margin-top: 20px;
+    opacity: 0; /* Will be animated */
+    animation: bounce-fade-in 2s ease-out forwards 3s; /* Delay and animate */
+}
+
+@keyframes bounce-fade-in {
+    0% { opacity: 0; transform: translateY(20px); }
+    50% { opacity: 1; transform: translateY(-5px); } /* Bounce up */
+    100% { opacity: 1; transform: translateY(0); } /* Settle */
+}
+
+/* Modify existing keyframe for CTA to loop */
+@keyframes cta-attention {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(0.98); }
+    30% { transform: scale(1.02); }
+    45% { transform: scale(1); }
+}
+
+.social-proof {
+    margin-top: 40px;
+}
+.social-proof h2 {
+    text-align: center;
+    color: #333;
+}
+
+.comments-container {
+    margin-top: 20px;
+}
+
+.comment-card {
+    background-color: var(--container-background);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.comment-card p {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.commenter-name {
+    font-family: var(--primary-font);
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.site-footer {
+    background-color: #2b2b2b;
+    color: #ccc;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.footer-logo {
+    font-family: var(--primary-font);
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+    font-family: var(--primary-font);
+}
+
+.footer-disclaimer {
+    font-size: 0.8em;
+    margin-top: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #999;
+}
+
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background-color: var(--accent-color);
+    width: 0%;
+    z-index: 1000;
+    transition: width 0.1s linear;
+}
+
+.content-image, .comment-card, .key-takeaways, .main-cta-section, .food-teaser-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.content-image.visible, .comment-card.visible, .key-takeaways.visible, .main-cta-section.visible, .food-teaser-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* The CTA button animation is now handled by an infinite loop, removed the .visible dependency */
+
+.cookie-dialog {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #2b2b2b;
+    color: #f0f0f0;
+    padding: 20px;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+    z-index: 2000;
+    transform: translateY(150%);
+    transition: transform 0.8s ease-in-out;
+}
+
+.cookie-dialog.visible {
+    transform: translateY(0);
+}
+
+.cookie-dialog-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.cookie-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.cookie-text p {
+    margin: 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.cookie-text a {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.cookie-actions {
+    display: flex;
+    align-items: center;
+}
+
+.cookie-button {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-family: var(--primary-font);
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.cookie-button:hover {
+    background-color: #c9302c;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .main-nav { display: none; }
+    h1 { font-size: 1.8em; }
+    h2 { font-size: 1.2em; }
+    .cta-button { font-size: 1.2em; width: 100%; }
+    .cookie-dialog-content { flex-direction: column; text-align: center; }
+    .cookie-text { margin-bottom: 15px; }
+    .cookie-button { width: 100%; }
+}
